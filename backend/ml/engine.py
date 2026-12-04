@@ -44,6 +44,12 @@ class RecommendationEngine:
             if movie["id"] == movie_id:
                 return index
         return None
+    
+    def get_movie(self, movie_id):
+        index = self.find_index(movie_id)
+        if index is None:
+            return None
+        return self.movies[index]
 
     def recommend(self, movie_id, top_k=5):
         index = self.find_index(movie_id)

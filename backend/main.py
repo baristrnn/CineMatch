@@ -1,14 +1,12 @@
-from fastapi import FastAPI, HTTPException,Query
-from ml.engine import RecommendationEngine
-from ml.tmdb_fetcher import load_movies
+from fastapi import FastAPI, HTTPException, Query
+
 from api.auth_router import router as auth_router
+from api.ratings_router import router as ratings_router
+from ml.instance import engine, movies
 
 app = FastAPI()
 app.include_router(auth_router)
-
-movies = load_movies("data/movies.json")
-engine = RecommendationEngine(movies, "data/embeddings.npy")
-
+app.include_router(ratings_router)
 
 @app.get("/")
 def root():
